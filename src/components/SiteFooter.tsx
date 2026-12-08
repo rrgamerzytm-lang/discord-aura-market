@@ -15,19 +15,14 @@ export function SiteFooter() {
         </div>
         <FooterColumn title="Marketplace">
           <Link to="/shop">Browse shop</Link>
-          <Link to="/history">Shop history</Link>
-          <Link to="/reviews">Reviews</Link>
+          <Link to="/cart">Cart</Link>
         </FooterColumn>
         <FooterColumn title="Help">
-          <Link to="/support">Support</Link>
-          <Link to="/support" hash="faq">
+          <Link to="/" hash="faq">
             FAQ
           </Link>
-          <Link to="/account">My orders</Link>
         </FooterColumn>
-        <FooterColumn title="Legal">
-          <Link to="/terms">Terms</Link>
-          <Link to="/privacy">Privacy</Link>
+        <FooterColumn title="Data">
           <a href={ATTRIBUTION.url} target="_blank" rel="noopener noreferrer">
             {ATTRIBUTION.text}
           </a>

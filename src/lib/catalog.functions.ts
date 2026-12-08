@@ -142,14 +142,13 @@ export const getProduct = createServerFn({ method: "GET" })
     const db = createPublicClient();
     const { data: product } = await db
       .from("products")
-      .select(`${PRODUCT_SUMMARY_COLUMNS},description,bundle,contents,price_regular,first_seen_at`)
+      .select(`${PRODUCT_SUMMARY_COLUMNS},description,contents,price_regular,first_seen_at`)
       .eq("id", data.id)
       .eq("hidden", false)
       .maybeSingle();
     if (!product) return { product: null, related: [] as ProductSummary[], sync: await readSyncInfo(db) };
     const p = product as unknown as ProductSummary & {
       description: string | null;
-      bundle: unknown;
       contents: unknown;
       price_regular: number | null;
       first_seen_at: string;
@@ -157,7 +156,11 @@ export const getProduct = createServerFn({ method: "GET" })
     let relatedQuery = db.from("products").select(PRODUCT_SUMMARY_COLUMNS).eq("hidden", false).neq("id", p.id);
     relatedQuery = p.section_title ? relatedQuery.eq("section_title", p.section_title) : relatedQuery.eq("category", p.category);
     const [related, sync] = await Promise.all([relatedQuery.order("position", { ascending: true }).limit(8), readSyncInfo(db)]);
-    return { product: p, related: (related.data ?? []) as unknown as ProductSummary[], sync };
+    // Bundle contents arrive as free-form entries; keep just their names for display.
+    const contents = (Array.isArray(p.contents) ? p.contents : [])
+      .map((c) => (typeof c === "string" ? c : c && typeof c === "object" && "name" in c ? String((c as { name: unknown }).name) : ""))
+      .filter(Boolean);
+    return { product: { ...p, contents }, related: (related.data ?? []) as unknown as ProductSummary[], sync };
   });
 
 export const getReviews = createServerFn({ method: "GET" }).handler(async () => {

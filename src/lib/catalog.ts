@@ -101,7 +101,7 @@ export const ORDER_STAGES = [
 ] as const;
 export const FAILED_STAGE = { key: "failed_refunded", label: "Failed / Refunded" } as const;
 export type OrderStatus = (typeof ORDER_STAGES)[number]["key"] | "failed_refunded";
-export const ORDER_STATUS_KEYS = [...ORDER_STAGES.map((s) => s.key), FAILED_STAGE.key] as [OrderStatus, ...OrderStatus[]];
+export const ORDER_STATUS_KEYS = [...ORDER_STAGES.map((s) => s.key), FAILED_STAGE.key] as unknown as [OrderStatus, ...OrderStatus[]];
 
 export function orderStatusLabel(status: string): string {
   if (status === FAILED_STAGE.key) return FAILED_STAGE.label;

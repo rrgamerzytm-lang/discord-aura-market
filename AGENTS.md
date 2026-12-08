@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- itemshop.gg data is copied into the `products` table by `src/lib/itemshop.server.ts` (claimed refresh window + ETag); pages read the table, never the API per visitor. Why: rate limits and stale-data fallback.
+- Order totals are priced on the server from `products` (`priceOrder`); order/payment/review writes go through server functions, not browser inserts. Why: prices and verified labels can't be forged.
+- Payments go through the `PaymentProvider` seam in `src/lib/payments.server.ts`; only the simulated provider exists. Why: real gateway swaps in later without touching pages.
+- Admin server functions call `assertAdmin` (has_role) themselves. Why: route guards protect pages only.

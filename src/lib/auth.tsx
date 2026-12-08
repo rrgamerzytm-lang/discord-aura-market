@@ -55,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await queryClient.cancelQueries();
         queryClient.clear();
         await supabase.auth.signOut();
-        await router.navigate({ to: "/auth", replace: true });
+        await router.navigate({ to: "/", replace: true });
       },
     }),
     [user, loading, account.data, queryClient, router],
