@@ -38,7 +38,7 @@ export const Route = createFileRoute("/product/$productId")({
     };
   },
   errorComponent: ({ error }: ErrorComponentProps) => (
-    <p className="mx-auto max-w-xl px-4 py-24 text-center text-muted-foreground">This product couldn't be loaded. {error.message}</p>
+    <p className="mx-auto max-w-xl px-4 py-24 text-center text-muted-foreground">This product couldn't be loaded. {error instanceof Error ? error.message : ""}</p>
   ),
   notFoundComponent: () => (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">

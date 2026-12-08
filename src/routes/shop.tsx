@@ -1,5 +1,5 @@
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, type ErrorComponentProps, type SearchSchemaInput } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { Attribution } from "@/components/Attribution";
@@ -15,7 +15,8 @@ const str = (v: unknown) => (typeof v === "string" ? v.slice(0, 80) : "");
 const shopQuery = (s: ShopSearch) => queryOptions({ queryKey: ["products", s], queryFn: () => listProducts({ data: s }) });
 
 export const Route = createFileRoute("/shop")({
-  validateSearch: (search: Record<string, unknown>): ShopSearch => ({
+  // SearchSchemaInput makes every key optional for links into /shop; the output stays fully defaulted.
+  validateSearch: (search: Partial<Record<keyof ShopSearch, unknown>> & SearchSchemaInput): ShopSearch => ({
     category: str(search["category"]),
     rarity: str(search["rarity"]),
     price: str(search["price"]),
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/shop")({
     ],
   }),
   errorComponent: ({ error }: ErrorComponentProps) => (
-    <p className="mx-auto max-w-xl px-4 py-24 text-center text-muted-foreground">The shop couldn't be loaded. {error.message}</p>
+    <p className="mx-auto max-w-xl px-4 py-24 text-center text-muted-foreground">The shop couldn't be loaded. {error instanceof Error ? error.message : ""}</p>
   ),
   notFoundComponent: () => <p className="px-4 py-24 text-center text-muted-foreground">Nothing here.</p>,
   component: Shop,
