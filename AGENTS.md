@@ -34,3 +34,4 @@ use the editor.
 - Order totals are priced on the server from `products` (`priceOrder`); order/payment/review writes go through server functions, not browser inserts. Why: prices and verified labels can't be forged.
 - Payments go through the `PaymentProvider` seam in `src/lib/payments.server.ts`; only the simulated provider exists. Why: real gateway swaps in later without touching pages.
 - Admin server functions call `assertAdmin` (has_role) themselves. Why: route guards protect pages only.
+- Signed-in pages live under `src/routes/_authenticated/` (browser-only gate, redirects to `/auth`); `/admin` picks its tab from the `tab` search param and its panels live in `src/components/admin/`. Why: one gate, public pages stay server-rendered.
