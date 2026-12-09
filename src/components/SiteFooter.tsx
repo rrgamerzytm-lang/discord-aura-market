@@ -18,6 +18,7 @@ export function SiteFooter() {
           <Link to="/cart">Cart</Link>
         </FooterColumn>
         <FooterColumn title="Help">
+          <Link to="/support">Support</Link>
           <Link to="/" hash="faq">
             FAQ
           </Link>

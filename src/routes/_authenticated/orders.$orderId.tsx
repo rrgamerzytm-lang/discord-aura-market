@@ -119,7 +119,7 @@ function OrderPage() {
                         variant="ghost"
                         size="icon"
                         aria-label="Copy address"
-                        onClick={() => void navigator.clipboard.writeText(payment.address).then(() => toast.success("Address copied"))}
+                        onClick={() => void navigator.clipboard.writeText(payment.address ?? "").then(() => toast.success("Address copied"))}
                       >
                         <Copy />
                       </Button>

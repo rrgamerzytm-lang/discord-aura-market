@@ -72,8 +72,8 @@ function CartPage() {
               <Button asChild variant="glass">
                 <Link to="/shop">Continue shopping</Link>
               </Button>
-              <Button variant="glow" onClick={() => toast.info("Checkout isn't open yet. Payments are still being set up.")}>
-                Proceed to checkout
+              <Button asChild variant="glow">
+                <Link to="/checkout">Proceed to checkout</Link>
               </Button>
             </div>
           </div>
